@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function role() {
+      return get(/databases/$(database)/documents/users/$(uid())).data.role;
+    }
+
+    // Campus box – keep in sync with campusLat / campusLng in lib/core/constants.dart
+    function onCampus(lat, lng) {
+      return lat is number && lng is number
+        && lat > -1.9567 && lat < -1.9447
+        && lng > 30.0983 && lng < 30.1103;
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.role in ['student', 'lecturer'];
+      allow update: if signedIn() && uid() == userId
+        && request.resource.data.role == resource.data.role;
+    }
+
+    match /courses/{courseId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && role() == 'lecturer'
+        && request.resource.data.lecturerId == uid();
+      allow update: if signedIn() && (
+        resource.data.lecturerId == uid()
+        || (role() == 'student'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['studentIds'])
+            && request.resource.data.studentIds.hasAll(resource.data.studentIds)
+            && request.resource.data.studentIds.size() == resource.data.studentIds.size() + 1
+            && uid() in request.resource.data.studentIds)
+      );
+    }
+
+    match /sessions/{sessionId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.lecturerId == uid()
+        && get(/databases/$(database)/documents/courses/$(request.resource.data.courseId)).data.lecturerId == uid()
+        && request.resource.data.isOpen == true
+        && request.resource.data.startedAt == request.time;
+      allow update: if signedIn() && resource.data.lecturerId == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isOpen', 'closedAt']);
+    }
+
+    // The secret code inside the QR: only the lecturer can read or write it
+    match /sessionCodes/{sessionId} {
+      allow read, write: if signedIn()
+        && get(/databases/$(database)/documents/sessions/$(sessionId)).data.lecturerId == uid();
+    }
+
+    // One phone = one student per session. No update, no delete.
+    match /deviceLocks/{lockId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.studentId == uid()
+        && lockId == request.resource.data.sessionId + '_' + request.resource.data.deviceId;
+    }
+
+    match /checkins/{checkInId} {
+      allow get: if signedIn() && (resource == null
+        || resource.data.studentId == uid() || resource.data.lecturerId == uid());
+      allow list: if signedIn()
+        && (resource.data.studentId == uid() || resource.data.lecturerId == uid());
+      allow create: if signedIn() && validCheckIn(checkInId, request.resource.data);
+    }
+
+    function validCheckIn(checkInId, data) {
+      let session = get(/databases/$(database)/documents/sessions/$(data.sessionId)).data;
+      let course = get(/databases/$(database)/documents/courses/$(data.courseId)).data;
+      let codes = get(/databases/$(database)/documents/sessionCodes/$(data.sessionId)).data;
+      let lockPath = /databases/$(database)/documents/deviceLocks/$(data.sessionId + '_' + data.deviceId);
+      return data.studentId == uid()
+        && checkInId == data.sessionId + '_' + uid()
+        && session.isOpen == true
+        && session.courseId == data.courseId
+        && session.lecturerId == data.lecturerId
+        && session.startedAt == data.sessionStartedAt
+        && uid() in course.studentIds
+        && (data.code == codes.code
+            || (data.code == codes.prevCode
+                && request.time < codes.updatedAt + duration.value(10, 's')))
+        && data.checkedInAt == request.time
+        && onCampus(data.lat, data.lng)
+        && existsAfter(lockPath)
+        && getAfter(lockPath).data.studentId == uid();
+    }
+  }
+}
