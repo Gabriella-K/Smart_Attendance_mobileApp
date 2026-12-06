@@ -30,8 +30,6 @@ The video shows one full journey: a lecturer creates a course and starts a class
 
 [![Download APK](https://img.shields.io/badge/Download-APK_v1.0.0-2F4156?style=for-the-badge&logo=android&logoColor=white)](https://github.com/GITHUB_USERNAME/REPO_NAME/releases/latest)
 
-<img src="screenshots/download_qr.png" width="160" alt="QR code to download the APK">
-
 Scan the QR code with your phone, or open the [latest release](https://github.com/GITHUB_USERNAME/REPO_NAME/releases/latest), download `ndahari-v1.0.0.apk` and install it (allow "Install unknown apps" if Android asks).
 
 ## Features
@@ -77,19 +75,19 @@ The checks run in the app **and again in the Firestore security rules on Google'
 
 **Start**
 
-<img src="screenshots/splash.png" width="230"> <img src="screenshots/onboarding.png" width="230"> <img src="screenshots/signup.png" width="230">
+<img src="screenshots/onboarding.png" width="230"> <img src="screenshots/login.png" width="230"> <img src="screenshots/signup_dark.png" width="230">
 
 **Student**
 
-<img src="screenshots/student_home.png" width="230"> <img src="screenshots/scan_success.png" width="230"> <img src="screenshots/student_history.png" width="230">
+<img src="screenshots/student_home_dark.png" width="230"> <img src="screenshots/student_courses.png" width="230"> <img src="screenshots/scan.png" width="230">
 
 **Lecturer**
 
-<img src="screenshots/lecturer_home.png" width="230"> <img src="screenshots/live_session.png" width="230"> <img src="screenshots/course_report.png" width="230">
+<img src="screenshots/lecturer_home.png" width="230"> <img src="screenshots/live_session.png" width="230"> <img src="screenshots/live_session_dark.png" width="230">
 
 **Dark mode**
 
-<img src="screenshots/dark_home.png" width="230"> <img src="screenshots/profile.png" width="230">
+<img src="screenshots/lecturer_home_dark.png" width="230"> <img src="screenshots/student_courses_dark.png" width="230">
 
 ## How it is built
 
