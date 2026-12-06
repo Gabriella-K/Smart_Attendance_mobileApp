@@ -28,9 +28,9 @@ The video shows one full journey: a lecturer creates a course and starts a class
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download-APK_v1.0.0-2F4156?style=for-the-badge&logo=android&logoColor=white)](https://github.com/GITHUB_USERNAME/REPO_NAME/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download-APK_v1.0.0-2F4156?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Gabriella-K/Smart_Attendance_mobileApp/releases/latest)
 
-Scan the QR code with your phone, or open the [latest release](https://github.com/GITHUB_USERNAME/REPO_NAME/releases/latest), download `ndahari-v1.0.0.apk` and install it (allow "Install unknown apps" if Android asks).
+Scan the QR code with your phone, or open the [latest release](https://github.com/Gabriella-K/Smart_Attendance_mobileApp/releases/latest), download `ndahari-v1.0.0.apk` and install it (allow "Install unknown apps" if Android asks).
 
 ## Features
 
