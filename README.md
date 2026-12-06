@@ -75,7 +75,7 @@ The checks run in the app **and again in the Firestore security rules on Google'
 
 **Start**
 
-<img src="screenshots/onboarding.png" width="230"> <img src="screenshots/login.png" width="230"> <img src="screenshots/signup_dark.png" width="230">
+<img src="screenshots/splash.png" width="230"> <img src="screenshots/onboarding.png" width="230"> <img src="screenshots/login.png" width="230"> <img src="screenshots/signup_dark.png" width="230">
 
 **Student**
 
@@ -87,7 +87,7 @@ The checks run in the app **and again in the Firestore security rules on Google'
 
 **Dark mode**
 
-<img src="screenshots/lecturer_home_dark.png" width="230"> <img src="screenshots/student_courses_dark.png" width="230">
+<img src="screenshots/splash_dark.png" width="230"> <img src="screenshots/lecturer_home_dark.png" width="230"> <img src="screenshots/student_courses_dark.png" width="230">
 
 ## How it is built
 
