@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "785760854968",
+    "project_id": "ndahari-79886",
+    "storage_bucket": "ndahari-79886.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785760854968:android:37b49ee156f652d079254d",
+        "android_client_info": {
+          "package_name": "com.example.ndahari_smart_attendance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "785760854968-kp96lsauaoec70kc5u2a891jj9bljecp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_ISf8VSDmrd0OOpnZuq2mR8aiSpkh10I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "785760854968-kp96lsauaoec70kc5u2a891jj9bljecp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
